@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 2%;
+    --foreground: 160 15% 75%;
+
+    --card: 0 0% 4%;
+    --card-foreground: 160 15% 75%;
+
+    --popover: 0 0% 4%;
+    --popover-foreground: 160 15% 75%;
+
+    --primary: 160 100% 35%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 217 91% 55%;
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 0 0% 8%;
+    --muted-foreground: 160 10% 40%;
+
+    --accent: 0 0% 8%;
+    --accent-foreground: 160 15% 75%;
+
+    --destructive: 0 90% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 160 20% 10%;
+    --input: 0 0% 10%;
+    --ring: 160 100% 35%;
+
+    --radius: 0.2rem;
+
+    --sidebar-background: 0 0% 2%;
+    --sidebar-foreground: 160 15% 75%;
+    --sidebar-primary: 160 100% 35%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 5%;
+    --sidebar-accent-foreground: 160 15% 75%;
+    --sidebar-border: 160 20% 8%;
+    --sidebar-ring: 160 100% 35%;
+
+    --signal-green: 160 100% 35%;
+    --signal-blue: 217 91% 55%;
+    --signal-red: 0 90% 50%;
+    --terminal-bg: 0 0% 1%;
+    --terminal-header: 0 0% 5%;
+    --signal-amber: 38 92% 50%;
+    --surface: 0 0% 4%;
+    --surface-elevated: 0 0% 7%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+  code, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(2px, -1px); }
+  60% { transform: translate(-1px, -2px); }
+  80% { transform: translate(1px, 2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes noise-flicker {
+  0%, 100% { opacity: 0.03; }
+  50% { opacity: 0.08; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-glitch {
+  animation: glitch 0.15s ease-in-out infinite;
+}
+
+.animate-scan {
+  animation: scan-line 4s linear infinite;
+}
+
+.noise-overlay {
+  animation: noise-flicker 0.1s steps(2) infinite;
+}
